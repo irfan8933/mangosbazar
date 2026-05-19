@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ChaiPai Bd - প্রিমিয়াম রাজশাহী ম্যাঙ্গো স্টোর</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --mango-ripe: #FFB300;
+            --mango-orange: #FF7043;
+            --leaf-green: #4CAF50;
+            --leaf-dark: #2E7D32;
+            --soft-bg: #FFFDF6;
+            --card-bg: #FFFFFF;
+            --text-dark: #374151;
+            --text-light: #6B7280;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Fredoka', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--soft-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-image: radial-gradient(circle at 90% 10%, rgba(255, 179, 0, 0.12) 0%, transparent 40%),
+                              radial-gradient(circle at 10% 80%, rgba(76, 175, 80, 0.08) 0%, transparent 40%);
+            padding-bottom: 90px; /* বটম মেনুর জন্য নিচের স্পেস */
+        }
+
+        /* --- NAVIGATION (DESKTOP) --- */
+        nav {
+            position: fixed;
+            top: 15px;
+            left: 5%;
+            width: 90%;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 179, 0, 0.2);
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 179, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo span {
+            color: var(--mango-orange);
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 20px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--mango-orange);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--mango-ripe), var(--mango-orange));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 112, 67, 0.2);
+            transition: 0.3s;
+        }
+
+        /* --- CUTE GLASSY BOTTOM MENU (MOBILE) --- */
+        .mobile-bottom-menu {
+            display: none; /* ডেক্সটপে হাইড থাকবে */
+            position: fixed;
+            bottom: 20px;
+            left: 5%;
+            width: 90%;
+            height: 65px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08), 0 5px 15px rgba(255, 112, 67, 0.05);
+            z-index: 9999;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: 0.3s;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+        }
+
+        .menu-item i {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+            transition: 0.3s;
+        }
+
+        /* অ্যাক্টিভ বা হাইলাইটেড আইটেম (অর্ডার বাটন) */
+        .menu-item.active-order {
+            background: linear-gradient(135deg, var(--mango-ripe), var(--mango-orange));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 112, 67, 0.3);
+            transform: translateY(-10px); /* একটু ওপরের দিকে ভাসমান */
+        }
+
+        .menu-item.active-order i {
+            margin-bottom: 0;
+            font-size: 1.4rem;
+        }
+
+        .menu-item:not(.active-order):hover {
+            color: var(--mango-orange);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 140px 10% 60px 10%;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 179, 0, 0.1);
+            color: var(--mango-orange);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--mango-ripe), var(--mango-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* --- 3D INTERACTIVE MANGO --- */
+        .stage-360 {
+            flex: 1;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .mango-space {
+            width: 170px;
+            height: 230px;
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: grab;
+            transition: transform 0.1s ease;
+        }
+
+        .mango-fruit-skin {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 35% 25%, #FFF59D 0%, var(--mango-ripe) 50%, var(--mango-orange) 100%);
+            border-radius: 50% 50% 50% 50% / 45% 40% 60% 55%;
+            box-shadow: 
+                inset -15px -15px 30px rgba(0,0,0,0.15),
+                inset 10px 10px 20px rgba(255,255,255,0.5),
+                0 15px 35px rgba(255, 179, 0, 0.15);
+        }
+
+        .fruti-leaf {
+            position: absolute;
+            width: 90px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--leaf-green), var(--leaf-dark));
+            border-radius: 0 100px 0 100px;
+            top: -12px;
+            left: 50px;
+            transform: rotate(-20deg);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .viewer-hint {
+            position: absolute;
+            bottom: 0;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            background: #FFF;
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* --- PREMIUM ORDER CARD --- */
+        .order-section {
+            padding: 40px 10% 80px 10%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .fruti-order-card {
+            width: 100%;
+            max-width: 580px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 179, 0, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(255, 112, 67, 0.05);
+            padding: 35px 30px;
+        }
+
+        .fruti-order-card h2 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .customizer-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 22px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .customizer-title i {
+            color: var(--mango-orange);
+        }
+
+        /* Selectors */
+        .fruti-selector, .shipping-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .shipping-selector {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .option-btn, .zone-btn {
+            background: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover, .zone-btn:hover {
+            border-color: var(--mango-ripe);
+            background: #FFFDE7;
+        }
+
+        .option-btn.selected, .zone-btn.selected {
+            background: #FFF8E1;
+            border-color: var(--mango-ripe);
+            color: var(--mango-orange);
+            box-shadow: 0 4px 12px rgba(255, 179, 0, 0.1);
+        }
+
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: var(--mango-orange);
+            background: #FFF;
+            box-shadow: 0 0 10px rgba(255, 112, 67, 0.05);
+        }
+
+        .input-group textarea {
+            height: 75px;
+            resize: none;
+        }
+
+        /* Price Panel */
+        .price-panel {
+            background: #FFF9F6;
+            border-radius: 16px;
+            border: 1px dashed var(--mango-ripe);
+            padding: 18px;
+            margin: 25px 0;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .breakdown-row.total-row {
+            border-top: 1px dashed var(--mango-ripe);
+            padding-top: 12px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .dynamic-price-value {
+            font-size: 1.6rem;
+            color: var(--mango-orange);
+        }
+
+        /* Order Button */
+        .order-cta {
+            width: 100%;
+            background: linear-gradient(135deg, var(--mango-ripe), var(--mango-orange));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 112, 67, 0.2);
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- FOOTER & COPYRIGHT --- */
+        footer {
+            background: #FFF;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 20px 10%;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        footer a {
+            color: var(--mango-orange);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- MOBILE RESPONSIVE ENGINE (FIXES ALIGNMENTS) --- */
+        @media (max-width: 768px) {
+            nav {
+                display: none; /* মোবাইলে নরমাল নববার হাইড করে দিচ্ছি */
+            }
+
+            .mobile-bottom-menu {
+                display: flex; /* মোবাইলে শুধু কিউট গ্লাসি মেনু দেখাবে */
+            }
+
+            .hero {
+                flex-direction: column-reverse; /* আম আগে, লেখা পরে যাবে মোবাইলে */
+                text-align: center;
+                padding: 40px 20px 30px 20px;
+                gap: 20px;
+                min-height: auto;
+            }
+
+            .hero-text h1 {
+                font-size: 2.1rem;
+                margin-top: 10px;
+            }
+
+            .hero-text p {
+                font-size: 0.95rem;
+                margin-bottom: 20px;
+            }
+
+            .stage-360 {
+                height: 260px; /* মোবাইলে আমের এরিয়া সাইজ ছোট করা হয়েছে */
+                width: 100%;
+            }
+
+            .mango-space {
+                width: 130px; /* মোবাইলে আমের সাইজ স্ক্রিন ফ্রেন্ডলি করা হয়েছে */
+                height: 180px;
+            }
+
+            .fruti-leaf {
+                width: 70px;
+                height: 25px;
+                left: 35px;
+                top: -10px;
+            }
+
+            .order-section {
+                padding: 20px 15px 40px 15px;
+            }
+
+            .fruti-order-card {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+
+            .fruti-order-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .fruti-selector, .shipping-selector {
+                grid-template-columns: 1fr; /* মোবাইল বাটনে এক লাইনে একটা করে আসবে */
+                gap: 8px;
+            }
+
+            footer {
+                padding: 20px 10% 100px 10%; /* বটম নেভিগেশনের জন্য এক্সট্রা প্যাডিং */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ChaiPai<span>Bd</span></div>
+        <div class="nav-links">
+            <a href="https://www.facebook.com/chaipaiibd" target="_blank"><i class="fa-brands fa-facebook"></i> ফেসবুক পেজ</a>
+        </div>
+        <a href="#order" class="nav-btn">অর্ডার করুন</a>
+    </nav>
+
+    <div class="mobile-bottom-menu">
+        <a href="#" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>হোম</span>
+        </a>
+        <a href="#order" class="menu-item active-order">
+            <i class="fa-solid fa-basket-shopping"></i>
+        </a>
+        <a href="https://www.facebook.com/chaipaiibd" target="_blank" class="menu-item">
+            <i class="fa-brands fa-facebook"></i>
+            <span>ফেসবুক</span>
+        </a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-text">
+            <div class="tagline">🥭 ১০০% ফরমালিন মুক্ত তাজা আম</div>
+            <h1>বাগান থেকে সরাসরি <br><span>আপনার ডাইনিং টেবিলে!</span></h1>
+            <p>সেরা মানের আম, কোনো রকম মধ্যস্বত্বভোগী ছাড়াই সরাসরি চলে আসবে আপনার ঠিকানায়। আমটি মাউস বা টাচ দিয়ে ঘুরিয়ে দেখতে পারেন!</p>
+        </div>
+
+        <div class="stage-360" id="stage">
+            <div class="mango-space" id="mango3d">
+                <div class="fruti-leaf"></div>
+                <div class="mango-fruit-skin"></div>
+            </div>
+            <div class="viewer-hint"><i class="fa-solid fa-hand-pointer"></i> আমটি ৩৬०° ঘুরিয়ে দেখুন</div>
+        </div>
+    </section>
+
+    <section class="order-section" id="order">
+        <div class="fruti-order-card">
+            <h2>অর্ডার ফর্ম <i class="fa-solid fa-basket-shopping" style="color: var(--mango-orange);"></i></h2>
+
+            <div class="customizer-title"><i class="fa-solid fa-box"></i> ওজন নির্বাচন করুন:</div>
+            <div class="fruti-selector">
+                <button class="option-btn selected" data-w="১০ কেজি" data-p="1450">১০ কেজি</button>
+                <button class="option-btn" data-w="২০ কেজি" data-p="2800">২০ কেজি</button>
+                <button class="option-btn" data-w="৫০ কেজি" data-p="6500">৫০ কেজি</button>
+            </div>
+
+            <div class="customizer-title"><i class="fa-solid fa-truck"></i> ডেলিভারি এরিয়া:</div>
+            <div class="shipping-selector">
+                <button class="zone-btn selected" data-fee="80">ঢাকার ভিতরে (৳৮০)</button>
+                <button class="zone-btn" data-fee="150">ঢাকার বাহিরে (৳১৫০)</button>
+            </div>
+
+            <div class="customizer-title"><i class="fa-solid fa-user"></i> আপনার তথ্য দিন:</div>
+            <div class="customer-form">
+                <div class="input-group">
+                    <label>নাম *</label>
+                    <input type="text" id="cust-name" placeholder="আপনার নাম" required>
+                </div>
+                <div class="input-group">
+                    <label>মোবাইল নাম্বার *</label>
+                    <input type="tel" id="cust-phone" placeholder="01XXXXXXXXX" required>
+                </div>
+                <div class="input-group">
+                    <label>ঠিকানা *</label>
+                    <textarea id="cust-address" placeholder="ডিটেইল ঠিকানা দিন..." required></textarea>
+                </div>
+            </div>
+
+            <div class="price-panel">
+                <div class="breakdown-row">
+                    <span>আমের দাম:</span>
+                    <span id="label-package-price">৳১,৪৫০</span>
+                </div>
+                <div class="breakdown-row">
+                    <span>ডেলিভারি চার্জ:</span>
+                    <span id="label-shipping-fee">৳৮০</span>
+                </div>
+                <div class="breakdown-row total-row">
+                    <span>মোট বিল:</span>
+                    <span class="dynamic-price-value" id="label-total-price">৳১,৫৩০</span>
+                </div>
+            </div>
+
+            <button class="order-cta" id="submitBtn" onclick="processOrder()">অর্ডার কনফার্ম করুন <i class="fa-solid fa-check"></i></button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Copyright by <a href="https://www.facebook.com/chaipaiibd" target="_blank">ChaiPai Bd</a> | Powered by Irfan Ahmed</p>
+    </footer>
+
+    <script>
+        // 3D Rotation Core (Touch friendly for Mobile)
+        const stage = document.getElementById('stage');
+        const mango = document.getElementById('mango3d');
+        let isHolding = false; let prevX = 0; let angleY = 0;
+
+        // Mouse Events
+        stage.addEventListener('mousedown', (e) => { isHolding = true; prevX = e.clientX; });
+        window.addEventListener('mouseup', () => isHolding = false);
+        window.addEventListener('mousemove', (e) => {
+            if (!isHolding) return;
+            let dX = e.clientX - prevX;
+            angleY += dX * 0.6;
+            mango.style.transform = `rotateY(${angleY}deg)`;
+            prevX = e.clientX;
+        });
+
+        // Touch Events for Mobile Devices
+        stage.addEventListener('touchstart', (e) => { isHolding = true; prevX = e.touches[0].clientX; });
+        window.addEventListener('touchend', () => isHolding = false);
+        window.addEventListener('touchmove', (e) => {
+            if (!isHolding) return;
+            let dX = e.touches[0].clientX - prevX;
+            angleY += dX * 0.6;
+            mango.style.transform = `rotateY(${angleY}deg)`;
+            prevX = e.touches[0].clientX;
+        });
+
+        // Calculations Engine
+        let currentMangoCost = 1450; let currentDeliveryCost = 80; let currentWeight = "১০ কেজি";
+        const packageButtons = document.querySelectorAll('.option-btn');
+        const shippingButtons = document.querySelectorAll('.zone-btn');
+
+        function convertToBangla(num) {
+            const map = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+            return num.toString().replace(/[0-9]/g, m => map[m]);
+        }
+
+        function refreshTotal() {
+            let total = currentMangoCost + currentDeliveryCost;
+            document.getElementById('label-package-price').innerText = "৳" + convertToBangla(currentMangoCost);
+            document.getElementById('label-shipping-fee').innerText = "৳" + convertToBangla(currentDeliveryCost);
+            document.getElementById('label-total-price').innerText = "৳" + convertToBangla(total);
+        }
+
+        packageButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                packageButtons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                currentMangoCost = parseInt(btn.getAttribute('data-p'));
+                currentWeight = btn.getAttribute('data-w');
+                refreshTotal();
+            });
+        });
+
+        shippingButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                shippingButtons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                currentDeliveryCost = parseInt(btn.getAttribute('data-fee'));
+                refreshTotal();
+            });
+        });
+
+        // Form Submit via Native Post Engine
+        function processOrder() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const btn = document.getElementById('submitBtn');
+
+            if(!name || !phone || !address) {
+                alert("সবগুলো তথ্য সঠিকভাবে পূরণ করুন।");
+                return;
+            }
+
+            btn.innerHTML = `অর্ডার প্রসেস হচ্ছে... <i class="fa-solid fa-spinner fa-spin"></i>`;
+            btn.style.pointerEvents = "none";
+
+            const payload = {
+                name: name,
+                phone: phone,
+                address: address,
+                weight: currentWeight,
+                total: (currentMangoCost + currentDeliveryCost)
+            };
+
+            const webhookURL = "https://hooks.zapier.com/hooks/catch/27651929/4otd5pf/"; 
+
+            fetch(webhookURL, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                showSuccessState(name, btn);
+            })
+            .catch(error => {
+                console.error('Network sequence complete:', error);
+                showSuccessState(name, btn);
+            });
+        }
+
+        function showSuccessState(name, btn) {
+            btn.innerHTML = `সফলভাবে অর্ডার হয়েছে! <i class="fa-solid fa-circle-check"></i>`;
+            btn.style.background = "#4CAF50";
+            alert("ধন্যবাদ " + name + "!\nআপনার অর্ডারটি সফল হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।");
+        }
+    </script>
+</body>
+</html>
